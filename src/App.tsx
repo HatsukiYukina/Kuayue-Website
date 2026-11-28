@@ -482,6 +482,10 @@ export function App() {
                 <a href={KASUGA_URL} target="_blank" rel="noreferrer">
                   KasugaLibNext
                 </a>
+                {' · '}
+                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">
+                  粤ICP备2025464846号-1
+                </a>
               </p>
             </div>
           </div>
