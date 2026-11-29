@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { galleryScenes, type SceneGalleryItem } from './data'
 
+const scrollScenes = galleryScenes.slice(0, 2)
+
 function ScenePicture({
   scene,
   sizes,
@@ -14,7 +16,7 @@ function ScenePicture({
 }) {
   return (
     <picture className={className}>
-      <source type="image/avif" srcSet={scene.avifSrcSet} sizes={sizes} />
+      {scene.avifSrcSet && <source type="image/avif" srcSet={scene.avifSrcSet} sizes={sizes} />}
       <source type="image/webp" srcSet={scene.webpSrcSet} sizes={sizes} />
       <img
         src={scene.fallbackSrc}
@@ -147,7 +149,7 @@ export function GallerySection() {
         <div className="scene-story-stage" aria-hidden="true">
           <div className="scene-story-layer scene-story-layer-1">
             <ScenePicture
-              scene={galleryScenes[0]}
+              scene={scrollScenes[0]}
               sizes="100vw"
               lazy
               className="scene-story-pic scene-story-pic-1"
@@ -155,7 +157,7 @@ export function GallerySection() {
           </div>
           <div className="scene-story-layer scene-story-layer-2" ref={layerTwoRef}>
             <ScenePicture
-              scene={galleryScenes[1]}
+              scene={scrollScenes[1]}
               sizes="100vw"
               lazy
               className="scene-story-pic scene-story-pic-2"
@@ -181,7 +183,7 @@ export function GallerySection() {
             </div>
           </header>
 
-          {galleryScenes.map((scene, idx) => {
+          {scrollScenes.map((scene, idx) => {
             const isSecond = idx === 1
             return (
               <article

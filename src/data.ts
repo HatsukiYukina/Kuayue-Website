@@ -680,13 +680,36 @@ export interface SceneGalleryItem {
   title: string
   description: string
   alt: string
-  avifSrc: string
-  avifSrcSet: string
+  avifSrc?: string
+  avifSrcSet?: string
   webpSrc: string
   webpSrcSet: string
   fallbackSrc: string
   width: number
   height: number
+}
+
+function galleryScreenshot(
+  id: string,
+  tag: string,
+  title: string,
+  description: string,
+  alt: string,
+): SceneGalleryItem {
+  const prefix = `/images/scene-${id}`
+  const fullSize = `${prefix}-1920.webp`
+  return {
+    id,
+    tag,
+    title,
+    description,
+    alt,
+    webpSrc: fullSize,
+    webpSrcSet: `${prefix}-768.webp 768w, ${fullSize} 1920w`,
+    fallbackSrc: fullSize,
+    width: 1920,
+    height: 1080,
+  }
 }
 
 export const galleryScenes: SceneGalleryItem[] = [
@@ -720,6 +743,41 @@ export const galleryScenes: SceneGalleryItem[] = [
     width: 1024,
     height: 576,
   },
+  galleryScreenshot(
+    'freight-yard', '03 · 货场特写', '货场里的东风机车',
+    '夕阳从装卸设施之间照进货场，蓝白涂装的机车停在集装箱旁。',
+    '夕阳下的 Minecraft 铁路货场，蓝白色东风机车正对镜头，右侧堆放集装箱。',
+  ),
+  galleryScreenshot(
+    'platform', '04 · 站台会车', '列车停靠站台',
+    '青色机车停在站台一侧，对面是蓝白机车与绿皮客车。两排站台雨棚沿股道伸向远处。',
+    '站台雨棚下，一台青色机车与对侧的蓝白机车隔着轨道相对。',
+  ),
+  galleryScreenshot(
+    'mainline', '05 · 电气化正线', '门架下的蓝白机车',
+    '蓝白涂装的机车行经多股道区段，格构门架沿线路连续排开。',
+    '蓝白色机车正面出现在格构式接触网门架下，背景是雪山。',
+  ),
+  galleryScreenshot(
+    'sunset-express', '06 · 夕阳客运', '夕照下的绿皮列车',
+    '红绿涂装的电力机车牵引绿皮客车，沿接触网下的轨道驶过货场。',
+    '暖橙色天空下，红绿机车牵引绿色客车从集装箱旁驶过。',
+  ),
+  galleryScreenshot(
+    'station-detail', '07 · 站车细节', '车门与站台行李',
+    '站台灯下，蓝白机车和绿皮客车相邻停靠，打开的车门旁摆着行李和手推车。',
+    '从站台看蓝白机车侧面和打开车门的绿皮客车，前景有行李和推车。',
+  ),
+  galleryScreenshot(
+    'catenary', '08 · 接触网', '沿线格构硬横跨',
+    '从路基仰看跨越多股道的桁架、定位支架和接触线。',
+    '暮色下的低角度轨道实景，成排格构桁架横跨多条铁路。',
+  ),
+  galleryScreenshot(
+    'passing', '09 · 干线会车', '东风与和谐同框',
+    '蓝白涂装的东风机车和红色和谐电力机车在夕阳下隔线相遇。',
+    '蓝白色东风机车和红色和谐机车在接触网下车头相对。',
+  ),
 ]
 
 export interface PlayerStep {
