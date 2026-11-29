@@ -1,13 +1,10 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   bogeys,
-  facts,
   gameplayFeatures,
   KASUGA_URL,
-  playerSteps,
   REPO_URL,
   rollingStock,
-  tracks,
   type PageSectionKey,
   type StockCategory,
 } from './data'
@@ -27,9 +24,7 @@ const filters: Filter[] = [
   '机车',
   '客车',
   '货车',
-  '转向架与轨道',
-  '供电与联锁',
-  '站车设施与餐饮',
+  '转向架',
 ]
 
 function Header() {
@@ -40,11 +35,6 @@ function Header() {
           KuaYue 跨越
         </a>
         <nav className="site-nav" aria-label="主导航">
-          <a href="#features">核心玩法</a>
-          <a href="#example">3D 检视</a>
-          <a href="#gallery">实景画面</a>
-          <a href="#stock">车辆图鉴</a>
-          <a href="#getting-started">游玩准备</a>
           <a href={REPO_URL} target="_blank" rel="noreferrer">
             GitHub
           </a>
@@ -70,26 +60,20 @@ function Hero() {
             <br />
             每段里程
           </h1>
-          <p className="hero-lead">
-            KuaYue 跨越是一款基于 Minecraft 1.21.1、NeoForge 与 Create 机械动力的中国铁路模组。
-            从流线车头、可开合门窗到转向架、接触网与车站联锁，每一列火车都在铁轨上逐块亲手拼装成型。
-          </p>
+          <text className="hero-lead">
+            基于Minecraft1.21.1与机械动力的中国铁路风格模组。
+          </text><br></br>
+          <text className="hero-lead">
+            还原第六次全国铁路大提速与中国铁路历史上的经典机车与客车，以及各种经典的中国铁路设施，在游戏中重新感受记忆里的跨越速度。
+          </text>
           <div className="hero-actions">
             <a href="#example" className="btn btn-primary">
-              接管 3D 机车检视
+              机车展示
             </a>
             <a href="#stock" className="btn btn-secondary">
-              浏览车辆图鉴
+              车辆图鉴
             </a>
           </div>
-          <dl className="hero-facts">
-            {facts.map((item) => (
-              <div key={item.term} className="fact">
-                <dt>{item.term}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </div>
     </section>
@@ -131,9 +115,7 @@ function StockTable() {
       机车: rollingStock.filter((r) => r.category === '机车').length,
       客车: rollingStock.filter((r) => r.category === '客车').length,
       货车: rollingStock.filter((r) => r.category === '货车').length,
-      转向架与轨道: rollingStock.filter((r) => r.category === '转向架与轨道').length,
-      供电与联锁: rollingStock.filter((r) => r.category === '供电与联锁').length,
-      站车设施与餐饮: rollingStock.filter((r) => r.category === '站车设施与餐饮').length,
+      转向架: rollingStock.filter((r) => r.category === '转向架').length
     }),
     [],
   )
@@ -164,7 +146,6 @@ function StockTable() {
 
       <div className="table-container">
         <table>
-          <caption>KuaYue 模组机车车辆、供电接触网与站车设施全系图鉴</caption>
           <thead>
             <tr>
               <th scope="col">型号</th>
@@ -426,8 +407,8 @@ export function App() {
 
           <Section
             id="stock"
-            title="模组全系图鉴与工程谱系"
-            description="收录机车、客货车辆、转向架、轨道、高压接触网、信号联锁以及驾驶台、蓝图桌与列车餐饮等全系内容。"
+            title="模组内容"
+            description="机车，客车，转向架等"
           >
             <StockTable />
 
@@ -440,34 +421,11 @@ export function App() {
                   ))}
                 </ul>
               </div>
-              <div className="spec-block">
-                <h3>轨道规制（{tracks.length}）</h3>
-                <ul className="plain-list">
-                  {tracks.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+
             </div>
           </Section>
 
-          <Section
-            id="getting-started"
-            title="游玩准备与流程"
-            description="无论在创造模式自由编组试跑，还是在生存模式一步步解锁图纸造车，都可以按这四步展开铁路生涯。"
-          >
-            <ol className="steps stagger-group">
-              {playerSteps.map((item) => (
-                <li key={item.step} className="step stagger-item">
-                  <span className="step-num mono">{item.step}</span>
-                  <div className="step-content">
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Section>
+
         </main>
 
         <footer className="site-footer">

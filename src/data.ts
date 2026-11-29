@@ -12,9 +12,9 @@ export type StockCategory =
   | '机车'
   | '客车'
   | '货车'
-  | '转向架与轨道'
-  | '供电与联锁'
-  | '站车设施与餐饮'
+  | '转向架'
+  //| '供电与联锁'
+  //| '站车设施与餐饮'
 
 export interface RollingStock {
   code: string
@@ -52,33 +52,34 @@ export const rollingStock: RollingStock[] = [
   { code: 'NX70', name: 'NX70型平车', category: '货车', kind: '集装箱与重型货物共用平车 · 含高低地板与登车梯' },
 
   // 转向架与轨道
-  { code: 'SW220K', name: 'SW-220K 转向架', category: '转向架与轨道', kind: '高速客车无摇枕空气弹簧转向架（含正反向构架）' },
-  { code: 'PK209P', name: 'PK209P 转向架', category: '转向架与轨道', kind: '25T 高速客车盘形制动转向架（含轴端发电机变体）' },
-  { code: 'CW2', name: 'CW-2 转向架', category: '转向架与轨道', kind: '提速客车常见二轴空气弹簧转向架' },
-  { code: 'SW160', name: 'SW-160 转向架', category: '转向架与轨道', kind: '25K 系列提速客车常用 160 km/h 转向架' },
-  { code: 'MKZ / TKZ1 / TKZ2', name: 'MKZ / TKZ 系列', category: '转向架与轨道', kind: '米轨及准米轨专用客货车转向架（支持轴发与无轴发）' },
-  { code: 'ZK6', name: '转K6 (ZK6) 转向架', category: '转向架与轨道', kind: '货车重载三大件铸钢转向架 · 适配 C70 / NX70' },
-  { code: 'QJ', name: '前进型动/导轮', category: '转向架与轨道', kind: '蒸汽机车连杆动轮组与前导轮转向架' },
-  { code: 'STD / GUARD', name: '标准轨与护轮轨', category: '转向架与轨道', kind: '1435 mm 标准轨距道砟木枕轨、桥面护轮轨' },
-  { code: 'METER / TIELESS', name: '米轨 · 无砟 · 无枕轨', category: '转向架与轨道', kind: '米轨窄轨线、高速无砟整体道床与检查坑无枕轨道' },
+  { code: 'SW220K', name: 'SW-220K 转向架', category: '转向架', kind: '25T型客车所用准高速客车转向架，运用时速160km/h' },
+  { code: 'PK209P', name: 'PK209P 转向架', category: '转向架', kind: '25B型客车所用转向架，运用时速120km/h' },
+  { code: 'CW2', name: 'CW-2 转向架', category: '转向架', kind: '25K及25Z型客车所用转向架，构造时速160km/h，运用时速140km/h' },
+  { code: 'SW160', name: 'SW-160 转向架', category: '转向架', kind: '25K及25Z型客车所用转向架，构造时速160km/h，运用时速140km/h' },
+  { code: 'MKZ', name: 'MKZ系列转向架', category: '转向架', kind: '米轨专用货车转向架' },
+  { code: 'TKZ1/TKZ2', name: 'TKZ系列转向架', category: '转向架', kind: '米轨专用客车转向架' },
+  { code: 'ZK6', name: 'ZK6转向架', category: '转向架', kind: '货车专用转向架' },
+  //{ code: 'QJ', name: '前进型动/导轮', category: '转向架与轨道', kind: '蒸汽机车连杆动轮组与前导轮转向架' },
+  //{ code: 'STD / GUARD', name: '标准轨与护轮轨', category: '转向架与轨道', kind: '1435 mm 标准轨距道砟木枕轨、桥面护轮轨' },
+  //{ code: 'METER / TIELESS', name: '米轨 · 无砟 · 无枕轨', category: '转向架与轨道', kind: '米轨窄轨线、高速无砟整体道床与检查坑无枕轨道' },
 
   // 供电与联锁
-  { code: 'PILLAR-C / H', name: '等距圆 · H型钢支柱', category: '供电与联锁', kind: '直线与站场区段基础接触网支柱，支持分体拼接高度' },
-  { code: 'PILLAR-STEEL', name: '矩形格构钢柱', category: '供电与联锁', kind: '多股道跨线站场重型格构钢柱与横腹板混凝土支柱' },
-  { code: 'TRUSS-PORTAL', name: '角钢 / 钢管硬横跨', category: '供电与联锁', kind: '单层与双层跨线硬横跨桁架、连接件及中央倒立柱' },
-  { code: 'INSULATOR-ARM', name: '悬垂绝缘子与定位支架', category: '供电与联锁', kind: 'A/B/C/D 四类内外侧接触网定位腕臂与支持偏移微调' },
-  { code: 'END-WEIGHT', name: '接触网挂线与路端配重', category: '供电与联锁', kind: '自动张力补偿配重坠砣与跨距悬链线悬挂导电网' },
-  { code: 'PANTOGRAPH', name: 'HXD3D 单臂受电弓', category: '供电与联锁', kind: '电力机车受流核心部件，支持手动或列车动作联动升降' },
-  { code: 'INTERLOCKING', name: '车站控制器与联锁信号', category: '供电与联锁', kind: '虚拟轨道图监控、进出站信号机、轨道绝缘节与时刻表拆合' },
+  //{ code: 'PILLAR-C / H', name: '等距圆 · H型钢支柱', category: '供电与联锁', kind: '直线与站场区段基础接触网支柱，支持分体拼接高度' },
+  //{ code: 'PILLAR-STEEL', name: '矩形格构钢柱', category: '供电与联锁', kind: '多股道跨线站场重型格构钢柱与横腹板混凝土支柱' },
+ // { code: 'TRUSS-PORTAL', name: '角钢 / 钢管硬横跨', category: '供电与联锁', kind: '单层与双层跨线硬横跨桁架、连接件及中央倒立柱' },
+ // { code: 'INSULATOR-ARM', name: '悬垂绝缘子与定位支架', category: '供电与联锁', kind: 'A/B/C/D 四类内外侧接触网定位腕臂与支持偏移微调' },
+ // { code: 'END-WEIGHT', name: '接触网挂线与路端配重', category: '供电与联锁', kind: '自动张力补偿配重坠砣与跨距悬链线悬挂导电网' },
+ // { code: 'PANTOGRAPH', name: 'HXD3D 单臂受电弓', category: '供电与联锁', kind: '电力机车受流核心部件，支持手动或列车动作联动升降' },
+ // { code: 'INTERLOCKING', name: '车站控制器与联锁信号', category: '供电与联锁', kind: '虚拟轨道图监控、进出站信号机、轨道绝缘节与时刻表拆合' },
 
   // 站车设施与餐饮
-  { code: 'DRIVE-DESK', name: '内燃机通用驾驶台', category: '站车设施与餐饮', kind: '双联车载仪表屏、制动手柄与牵引级位操舵控制器' },
-  { code: 'DOUBLE-SEAT', name: '双驾驶座', category: '站车设施与餐饮', kind: '正副司机双位乘坐操控台，支持第一/第三人称视角驾驶' },
-  { code: 'BLUEPRINT-DESK', name: '蓝图桌与研发科技树', category: '站车设施与餐饮', kind: '生存模式核心工作台，加工耐候钢并解锁机车与电路蓝图' },
-  { code: 'LIVERY-SIGN', name: '申必刷子 · 水牌与贴纸', category: '站车设施与餐饮', kind: 'HSV 车身调色模板分享、运行区段水牌刻字与车厢铭牌贴纸' },
-  { code: 'TEA-STOVE', name: '列车茶炉', category: '站车设施与餐饮', kind: '客车走廊开水房设备 · 手持干脆面右键可现场冲泡开水' },
-  { code: 'PROVISIONS', name: '铁路餐饮全家桶', category: '站车设施与餐饮', kind: '冲泡方便面（小心别端着跳车）、火车盒饭、六香卤蛋与跨可乐' },
-  { code: 'PLATFORM-PSD', name: '站台屏蔽门与雨棚', category: '站车设施与餐饮', kind: '站台安全屏蔽门、耐候钢建筑构件、日光灯与路徽装饰' },
+ // { code: 'DRIVE-DESK', name: '内燃机通用驾驶台', category: '站车设施与餐饮', kind: '双联车载仪表屏、制动手柄与牵引级位操舵控制器' },
+  //{ code: 'DOUBLE-SEAT', name: '双驾驶座', category: '站车设施与餐饮', kind: '正副司机双位乘坐操控台，支持第一/第三人称视角驾驶' },
+  //{ code: 'BLUEPRINT-DESK', name: '蓝图桌与研发科技树', category: '站车设施与餐饮', kind: '生存模式核心工作台，加工耐候钢并解锁机车与电路蓝图' },
+ // { code: 'LIVERY-SIGN', name: '申必刷子 · 水牌与贴纸', category: '站车设施与餐饮', kind: 'HSV 车身调色模板分享、运行区段水牌刻字与车厢铭牌贴纸' },
+ // { code: 'TEA-STOVE', name: '列车茶炉', category: '站车设施与餐饮', kind: '客车走廊开水房设备 · 手持干脆面右键可现场冲泡开水' },
+  //{ code: 'PROVISIONS', name: '铁路餐饮全家桶', category: '站车设施与餐饮', kind: '冲泡方便面（小心别端着跳车）、火车盒饭、六香卤蛋与跨可乐' },
+ // { code: 'PLATFORM-PSD', name: '站台屏蔽门与雨棚', category: '站车设施与餐饮', kind: '站台安全屏蔽门、耐候钢建筑构件、日光灯与路徽装饰' },
 ]
 
 export const bogeys = [
@@ -766,31 +767,3 @@ export const galleryScenes: SceneGalleryItem[] = [
   ),
 ]
 
-export interface PlayerStep {
-  step: string
-  title: string
-  description: string
-}
-
-export const playerSteps: PlayerStep[] = [
-  {
-    step: '01',
-    title: '安装对应游戏环境',
-    description: '确认游戏为 Minecraft 1.21.1 与 NeoForge 21.1，并同时放入 Create 6.0、KasugaLibNext 与 KuaYue 模组文件。',
-  },
-  {
-    step: '02',
-    title: '搭建蓝图桌并加工耐候钢',
-    description: '在生存模式中先合成耐候钢材料与蓝图桌，逐步研读并解锁目标机车、客车及电气化组件总体设计图。',
-  },
-  {
-    step: '03',
-    title: '铺轨放置转向架并拼装车体',
-    description: '先在轨面上铺设铁轨并放好转向架，再依序拼上地板、车头、排障器、门窗厢板与车顶组件，刷上心仪涂装与水牌。',
-  },
-  {
-    step: '04',
-    title: '联挂组装、架线并进站调度',
-    description: '安装驾驶台与座椅后完成列车组装；电气化区段可竖立接触网并升弓，最后交由信号机与车站控制器发车运转。',
-  },
-]
