@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { galleryScenes, type SceneGalleryItem } from './data'
 
-const scrollScenes = galleryScenes.slice(0, 2)
+const sceneTimelineScope = ['--gallery-steps', ...galleryScenes.map((scene) => `--gallery-${scene.id}`)].join(', ')
 
 function ScenePicture({
   scene,
@@ -33,10 +33,8 @@ function ScenePicture({
 export function GallerySection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const layerTwoRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   const railFillRef = useRef<HTMLSpanElement>(null)
-  const stepOneRef = useRef<HTMLElement>(null)
-  const stepTwoRef = useRef<HTMLElement>(null)
   const stepsWrapRef = useRef<HTMLDivElement>(null)
   const dialogTitleId = useId()
   const activeScene = activeIndex !== null ? galleryScenes[activeIndex] : null
@@ -90,28 +88,32 @@ export function GallerySection() {
   useEffect(() => {
     const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const supportsScrollDriven = CSS.supports(
-      '(animation-timeline: scroll()) and (animation-range: 0% 100%)',
+      '(animation-timeline: scroll()) and (animation-range: 0% 100%) and (timeline-scope: --gallery-steps)',
     )
     if (motionReduced || supportsScrollDriven) return
 
-    const layerTwo = layerTwoRef.current
+    const stage = stageRef.current
     const railFill = railFillRef.current
-    const stepTwo = stepTwoRef.current
     const stepsWrap = stepsWrapRef.current
-    if (!layerTwo || !railFill || !stepTwo || !stepsWrap) return
+    if (!stage || !railFill || !stepsWrap) return
+
+    const layers = stage.querySelectorAll<HTMLDivElement>('.scene-story-layer + .scene-story-layer')
+    const steps = stepsWrap.querySelectorAll<HTMLElement>('.scene-step + .scene-step')
 
     let rafId: number | null = null
     const updateFallback = () => {
       rafId = null
-      const vh = window.innerHeight || 720
-      const r2 = stepTwo.getBoundingClientRect()
-      const enterProgress = (vh - r2.top) / vh
-      const opacity = Math.min(1, Math.max(0, (enterProgress - 0.28) / (0.58 - 0.28)))
-      layerTwo.style.opacity = String(opacity)
+      const viewportHeight = document.documentElement.clientHeight
+      steps.forEach((step, index) => {
+        const rect = step.getBoundingClientRect()
+        const enterProgress = (viewportHeight - rect.top) / Math.min(rect.height, viewportHeight)
+        const opacity = Math.min(1, Math.max(0, (enterProgress - 0.28) / (0.58 - 0.28)))
+        layers[index].style.opacity = String(opacity)
+      })
 
-      const rw = stepsWrap.getBoundingClientRect()
-      const totalTravel = Math.max(1, rw.height - vh)
-      const storyProgress = Math.min(1, Math.max(0, -rw.top / totalTravel))
+      const wrapRect = stepsWrap.getBoundingClientRect()
+      const totalTravel = Math.max(1, wrapRect.height - viewportHeight)
+      const storyProgress = Math.min(1, Math.max(0, -wrapRect.top / totalTravel))
       railFill.style.transform = `scaleX(${storyProgress})`
     }
 
@@ -124,7 +126,7 @@ export function GallerySection() {
     const observer = new IntersectionObserver(onScroll, {
       threshold: Array.from({ length: 21 }, (_, i) => i / 20),
     })
-    observer.observe(stepTwo)
+    steps.forEach((step) => observer.observe(step))
     observer.observe(stepsWrap)
     updateFallback()
 
@@ -145,24 +147,22 @@ export function GallerySection() {
 
   return (
     <section id="gallery" className="scene-story" aria-labelledby="gallery-title">
-      <div className="scene-story-grid">
-        <div className="scene-story-stage" aria-hidden="true">
-          <div className="scene-story-layer scene-story-layer-1">
-            <ScenePicture
-              scene={scrollScenes[0]}
-              sizes="100vw"
-              lazy
-              className="scene-story-pic scene-story-pic-1"
-            />
-          </div>
-          <div className="scene-story-layer scene-story-layer-2" ref={layerTwoRef}>
-            <ScenePicture
-              scene={scrollScenes[1]}
-              sizes="100vw"
-              lazy
-              className="scene-story-pic scene-story-pic-2"
-            />
-          </div>
+      <div className="scene-story-grid" style={{ timelineScope: sceneTimelineScope }}>
+        <div className="scene-story-stage" ref={stageRef} aria-hidden="true">
+          {galleryScenes.map((scene) => (
+            <div
+              key={scene.id}
+              className="scene-story-layer"
+              style={{ animationTimeline: `--gallery-${scene.id}` }}
+            >
+              <ScenePicture
+                scene={scene}
+                sizes="100vw"
+                lazy
+                className={`scene-story-pic scene-story-pic-${scene.id}`}
+              />
+            </div>
+          ))}
 
           <div className="scene-story-hud">
             <div className="container scene-story-hud-inner">
@@ -183,42 +183,38 @@ export function GallerySection() {
             </div>
           </header>
 
-          {scrollScenes.map((scene, idx) => {
-            const isSecond = idx === 1
-            return (
-              <article
-                key={scene.id}
-                ref={isSecond ? stepTwoRef : stepOneRef}
-                className={`scene-step ${isSecond ? 'scene-step-2' : 'scene-step-1'}`}
-              >
-                <div className="scene-step-reduced-media">
-                  <ScenePicture
-                    scene={scene}
-                    sizes="100vw"
-                    lazy
-                    className={isSecond ? 'scene-story-pic scene-story-pic-2' : 'scene-story-pic scene-story-pic-1'}
-                  />
-                </div>
-                <div className="container scene-step-container">
-                  <div className={`scene-note ${isSecond ? 'scene-note-end' : 'scene-note-start'}`}>
-                    <div className="scene-note-head">
-                      <span className="card-index mono">{scene.tag}</span>
-                      <button
-                        type="button"
-                        className="scene-expand-link"
-                        aria-label={`查看 16:9 完整原图：${scene.title}`}
-                        onClick={() => setActiveIndex(idx)}
-                      >
-                        查看 16:9 原图
-                      </button>
-                    </div>
-                    <h3>{scene.title}</h3>
-                    <p>{scene.description}</p>
+          {galleryScenes.map((scene, index) => (
+            <article
+              key={scene.id}
+              className="scene-step"
+              style={{ viewTimelineName: `--gallery-${scene.id}` }}
+            >
+              <div className="scene-step-reduced-media">
+                <ScenePicture
+                  scene={scene}
+                  sizes="100vw"
+                  lazy
+                  className={`scene-story-pic scene-story-pic-${scene.id}`}
+                />
+              </div>
+              <div className="container scene-step-container">
+                <div className={`scene-note ${index % 2 === 0 ? 'scene-note-start' : 'scene-note-end'}`}>
+                  <div className="scene-note-head">
+                    <span className="card-index mono">{scene.tag}</span>
+                    <button
+                      type="button"
+                      className="scene-expand-link"
+                      aria-label={`查看 16:9 完整原图：${scene.title}`}
+                      onClick={() => setActiveIndex(index)}
+                    >
+                      查看 16:9 原图
+                    </button>
                   </div>
+                  <h3>{scene.title}</h3>
                 </div>
-              </article>
-            )
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
 
@@ -247,7 +243,6 @@ export function GallerySection() {
             </div>
 
             <div className="gallery-dialog-footer">
-              <p>{activeScene.description}</p>
               <div className="gallery-dialog-nav" role="group" aria-label="切换实景画面">
                 <button type="button" className="chip" onClick={() => stepScene(-1)}>
                   上一张
