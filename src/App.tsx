@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  bogeys,
   gameplayFeatures,
   KASUGA_URL,
   REPO_URL,
@@ -23,6 +22,7 @@ const filters: Filter[] = [
   '全部',
   '机车',
   '客车',
+  '动车组',
   '货车',
   '转向架',
 ]
@@ -114,6 +114,7 @@ function StockTable() {
       全部: rollingStock.length,
       机车: rollingStock.filter((r) => r.category === '机车').length,
       客车: rollingStock.filter((r) => r.category === '客车').length,
+      动车组: rollingStock.filter((r) => r.category === '动车组').length,
       货车: rollingStock.filter((r) => r.category === '货车').length,
       转向架: rollingStock.filter((r) => r.category === '转向架').length
     }),
@@ -412,17 +413,7 @@ export function App() {
           >
             <StockTable />
 
-            <div className="subspecs">
-              <div className="spec-block">
-                <h3>转向架型号（{bogeys.length}）</h3>
-                <ul className="plain-list">
-                  {bogeys.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
 
-            </div>
           </Section>
 
 

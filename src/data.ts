@@ -1,18 +1,12 @@
 export const REPO_URL = 'https://github.com/KuaYueTeam/KuaYue'
 export const KASUGA_URL = 'https://github.com/KasugaLibGroup/KasugaLibNext'
 
-export const facts = [
-  { term: '游戏版本', value: 'Minecraft 1.21.1' },
-  { term: '模组加载器', value: 'NeoForge 21.1' },
-  { term: '核心前置', value: 'Create 6.0 · KasugaLibNext' },
-  { term: '当前版本', value: 'KuaYue 2.0.0' },
-]
-
 export type StockCategory =
   | '机车'
   | '客车'
   | '货车'
   | '转向架'
+  | '动车组'
   //| '供电与联锁'
   //| '站车设施与餐饮'
 
@@ -25,16 +19,18 @@ export interface RollingStock {
 
 export const rollingStock: RollingStock[] = [
   // 机车
-  { code: 'DF5', name: '东风5型', category: '机车', kind: '调车内燃机车 · 外走廊车体与冷却格栅' },
-  { code: 'DF11', name: '东风11型', category: '机车', kind: '准高速干线内燃机车 · 双端流线驾驶室' },
-  { code: 'DF11G', name: '东风11G型', category: '机车', kind: '双机固定重联内燃机车 · 含贯通折棚风挡' },
-  { code: 'DF21', name: '东风21型', category: '机车', kind: '米轨内燃机车（含早期 / 后期两种头型）' },
-  { code: 'DFH21', name: '东方红21型', category: '机车', kind: '米轨液力传动内燃机车 · 适配专用窄轨转向架' },
-  { code: 'SS3', name: '韶山3型', category: '机车', kind: '经典六轴交直传动干线电力机车 · 车顶高压母线' },
-  { code: 'SS8', name: '韶山8型', category: '机车', kind: '准高速四轴电力机车 · 配 240 km/h 纪念碑涂装' },
-  { code: 'HXD3D', name: '和谐电3D型', category: '机车', kind: '大功率交流传动客运电力机车 · 配单臂受电弓' },
-  { code: 'CR200J', name: '复兴号 CR200J', category: '机车', kind: '统型动力集中电动车组（含动力车头与拖车）' },
-  { code: 'JY290', name: '金鹰 JY290', category: '机车', kind: '工程轨道车 · I/II 端双头造型与车顶起重设备' },
+  { code: 'DF5', name: '东风5型', category: '机车', kind: '由唐山机车车辆厂、大连机车车辆厂、青岛四方机车车辆厂于1976年至2006年间生产的调车用柴油机车，车辆功率1040kw，最高速度100km/h。' },
+  { code: 'DF11', name: '东风11型', category: '机车', kind: '东风11型准高速客运内燃机车，常州戚墅堰机车车辆厂制造，车辆功率3040kw，最高速度170km/h。' },
+  { code: 'DF11G', name: '东风11G型', category: '机车', kind: '东风11G型双机重联准高速客运内燃机车，常州戚墅堰机车车辆厂制造，车辆功率2x3040kw，最高速度170km/h，可向旅客列车提供AC380V或DC600V的电力。' },
+  { code: 'DF21', name: '东风21型', category: '机车', kind: '由青岛四方机车车辆厂于2001年6月研制的新一代电力传动的米轨专用内燃机车，用于替换老旧的东方红21型，车辆功率1455kw，最高速度60km/h。'},
+  { code: 'DFH21', name: '东方红21型', category: '机车', kind: '由青岛四方机车车辆厂于1977年至1988年间生产的液力传动米轨内燃机车，用于云南省与越南间的米轨铁路客货运及调车任务，车辆功率810kw，最高运行速度50km/h。' },
+  { code: 'SS3', name: '韶山3型', category: '机车', kind: '由株洲电力机车厂、株洲电力机车研究所于1979年研制的干线货运交直传动电力机车，最大功率可达4800kw，最高速度100km/h。' },
+  { code: 'SS8', name: '韶山8型', category: '机车', kind: '由株洲电力机车厂、株洲电力机车研究所于1991年至1994年间研制的准高速干线客运交直传动电力机车，车辆功率3600kw，最高速度170km/h，曾在实验时跑出240km/h的“中国铁路第一速。”' },
+  { code: 'HXD3D', name: '和谐电3D型', category: '机车', kind: '由中国北车集团大连机车车辆有限公司于2013年起生产，中车大同电力机车有限公司参与制造的准高速交流传动六轴干线客运电力机车，总功率7200kw，最高速度160km/h。' },
+  { code: 'JY290', name: '金鹰 JY290', category: '机车', kind: '金鹰重工研制生产的工务轨道车，用途广泛，拥有多种改型和变体以适配各种任务需求。' },
+
+  //动车组
+  { code: 'CR200J', name: '复兴号CR200J型动力集中电力动车组', category: '动车组', kind: '中国铁路复兴号系列的160km/h级动力集中型动车组，动力车采用FXD1型、FXD3型电力机车为原型，拖车基于成熟的25T型客车平台开发。' },
 
   // 客车
   { code: '22', name: '22型客车', category: '客车', kind: '绿皮经典客车 · 手动折页门、双小窗与席别灯' },
@@ -81,22 +77,6 @@ export const rollingStock: RollingStock[] = [
   //{ code: 'PROVISIONS', name: '铁路餐饮全家桶', category: '站车设施与餐饮', kind: '冲泡方便面（小心别端着跳车）、火车盒饭、六香卤蛋与跨可乐' },
  // { code: 'PLATFORM-PSD', name: '站台屏蔽门与雨棚', category: '站车设施与餐饮', kind: '站台安全屏蔽门、耐候钢建筑构件、日光灯与路徽装饰' },
 ]
-
-export const bogeys = [
-  'CW2',
-  'MKZ',
-  'PK209P',
-  'SW160',
-  'SW220K',
-  'TKZ1',
-  'TKZ2',
-  'ZK6',
-  '前进型',
-  '东方红21',
-  '金鹰290',
-]
-
-export const tracks = ['标准轨距铁轨', '标准轨距护轮轨', '米轨', '无砟轨道', '无枕轨道']
 
 export interface GameplayFeature {
   title: string
